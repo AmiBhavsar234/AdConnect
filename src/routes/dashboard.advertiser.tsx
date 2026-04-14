@@ -53,8 +53,10 @@ function AdvertiserDashboard() {
             <h1 className="text-2xl font-bold font-[var(--font-heading)] text-foreground">Dashboard</h1>
             <p className="text-muted-foreground mt-1">Welcome back! Here's your campaign overview.</p>
           </div>
-          <Button size="lg">
-            <Plus className="w-4 h-4 mr-1" /> New Campaign
+          <Button size="lg" asChild>
+            <Link to="/dashboard/advertiser/new-campaign">
+              <Plus className="w-4 h-4 mr-1" /> New Campaign
+            </Link>
           </Button>
         </div>
 

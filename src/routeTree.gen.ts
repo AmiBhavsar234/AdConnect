@@ -9,38 +9,161 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DashboardOwnerRouteImport } from './routes/dashboard.owner'
+import { Route as DashboardAdvertiserRouteImport } from './routes/dashboard.advertiser'
+import { Route as DashboardAdminRouteImport } from './routes/dashboard.admin'
 
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardOwnerRoute = DashboardOwnerRouteImport.update({
+  id: '/dashboard/owner',
+  path: '/dashboard/owner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardAdvertiserRoute = DashboardAdvertiserRouteImport.update({
+  id: '/dashboard/advertiser',
+  path: '/dashboard/advertiser',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardAdminRoute = DashboardAdminRouteImport.update({
+  id: '/dashboard/admin',
+  path: '/dashboard/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/login': typeof LoginRoute
+  '/pricing': typeof PricingRoute
+  '/dashboard/admin': typeof DashboardAdminRoute
+  '/dashboard/advertiser': typeof DashboardAdvertiserRoute
+  '/dashboard/owner': typeof DashboardOwnerRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/login': typeof LoginRoute
+  '/pricing': typeof PricingRoute
+  '/dashboard/admin': typeof DashboardAdminRoute
+  '/dashboard/advertiser': typeof DashboardAdvertiserRoute
+  '/dashboard/owner': typeof DashboardOwnerRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/login': typeof LoginRoute
+  '/pricing': typeof PricingRoute
+  '/dashboard/admin': typeof DashboardAdminRoute
+  '/dashboard/advertiser': typeof DashboardAdvertiserRoute
+  '/dashboard/owner': typeof DashboardOwnerRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/login'
+    | '/pricing'
+    | '/dashboard/admin'
+    | '/dashboard/advertiser'
+    | '/dashboard/owner'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/login'
+    | '/pricing'
+    | '/dashboard/admin'
+    | '/dashboard/advertiser'
+    | '/dashboard/owner'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/login'
+    | '/pricing'
+    | '/dashboard/admin'
+    | '/dashboard/advertiser'
+    | '/dashboard/owner'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ContactRoute: typeof ContactRoute
+  LoginRoute: typeof LoginRoute
+  PricingRoute: typeof PricingRoute
+  DashboardAdminRoute: typeof DashboardAdminRoute
+  DashboardAdvertiserRoute: typeof DashboardAdvertiserRoute
+  DashboardOwnerRoute: typeof DashboardOwnerRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,11 +171,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard/owner': {
+      id: '/dashboard/owner'
+      path: '/dashboard/owner'
+      fullPath: '/dashboard/owner'
+      preLoaderRoute: typeof DashboardOwnerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/advertiser': {
+      id: '/dashboard/advertiser'
+      path: '/dashboard/advertiser'
+      fullPath: '/dashboard/advertiser'
+      preLoaderRoute: typeof DashboardAdvertiserRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/admin': {
+      id: '/dashboard/admin'
+      path: '/dashboard/admin'
+      fullPath: '/dashboard/admin'
+      preLoaderRoute: typeof DashboardAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ContactRoute: ContactRoute,
+  LoginRoute: LoginRoute,
+  PricingRoute: PricingRoute,
+  DashboardAdminRoute: DashboardAdminRoute,
+  DashboardAdvertiserRoute: DashboardAdvertiserRoute,
+  DashboardOwnerRoute: DashboardOwnerRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -17,6 +17,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardOwnerRouteImport } from './routes/dashboard.owner'
 import { Route as DashboardAdvertiserRouteImport } from './routes/dashboard.advertiser'
 import { Route as DashboardAdminRouteImport } from './routes/dashboard.admin'
+import { Route as DashboardAdvertiserNewCampaignRouteImport } from './routes/dashboard.advertiser.new-campaign'
 
 const PricingRoute = PricingRouteImport.update({
   id: '/pricing',
@@ -58,6 +59,12 @@ const DashboardAdminRoute = DashboardAdminRouteImport.update({
   path: '/dashboard/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardAdvertiserNewCampaignRoute =
+  DashboardAdvertiserNewCampaignRouteImport.update({
+    id: '/new-campaign',
+    path: '/new-campaign',
+    getParentRoute: () => DashboardAdvertiserRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -66,8 +73,9 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
   '/dashboard/admin': typeof DashboardAdminRoute
-  '/dashboard/advertiser': typeof DashboardAdvertiserRoute
+  '/dashboard/advertiser': typeof DashboardAdvertiserRouteWithChildren
   '/dashboard/owner': typeof DashboardOwnerRoute
+  '/dashboard/advertiser/new-campaign': typeof DashboardAdvertiserNewCampaignRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -76,8 +84,9 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
   '/dashboard/admin': typeof DashboardAdminRoute
-  '/dashboard/advertiser': typeof DashboardAdvertiserRoute
+  '/dashboard/advertiser': typeof DashboardAdvertiserRouteWithChildren
   '/dashboard/owner': typeof DashboardOwnerRoute
+  '/dashboard/advertiser/new-campaign': typeof DashboardAdvertiserNewCampaignRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -87,8 +96,9 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
   '/dashboard/admin': typeof DashboardAdminRoute
-  '/dashboard/advertiser': typeof DashboardAdvertiserRoute
+  '/dashboard/advertiser': typeof DashboardAdvertiserRouteWithChildren
   '/dashboard/owner': typeof DashboardOwnerRoute
+  '/dashboard/advertiser/new-campaign': typeof DashboardAdvertiserNewCampaignRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -101,6 +111,7 @@ export interface FileRouteTypes {
     | '/dashboard/admin'
     | '/dashboard/advertiser'
     | '/dashboard/owner'
+    | '/dashboard/advertiser/new-campaign'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -111,6 +122,7 @@ export interface FileRouteTypes {
     | '/dashboard/admin'
     | '/dashboard/advertiser'
     | '/dashboard/owner'
+    | '/dashboard/advertiser/new-campaign'
   id:
     | '__root__'
     | '/'
@@ -121,6 +133,7 @@ export interface FileRouteTypes {
     | '/dashboard/admin'
     | '/dashboard/advertiser'
     | '/dashboard/owner'
+    | '/dashboard/advertiser/new-campaign'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -130,7 +143,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   PricingRoute: typeof PricingRoute
   DashboardAdminRoute: typeof DashboardAdminRoute
-  DashboardAdvertiserRoute: typeof DashboardAdvertiserRoute
+  DashboardAdvertiserRoute: typeof DashboardAdvertiserRouteWithChildren
   DashboardOwnerRoute: typeof DashboardOwnerRoute
 }
 
@@ -192,8 +205,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardAdminRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard/advertiser/new-campaign': {
+      id: '/dashboard/advertiser/new-campaign'
+      path: '/new-campaign'
+      fullPath: '/dashboard/advertiser/new-campaign'
+      preLoaderRoute: typeof DashboardAdvertiserNewCampaignRouteImport
+      parentRoute: typeof DashboardAdvertiserRoute
+    }
   }
 }
+
+interface DashboardAdvertiserRouteChildren {
+  DashboardAdvertiserNewCampaignRoute: typeof DashboardAdvertiserNewCampaignRoute
+}
+
+const DashboardAdvertiserRouteChildren: DashboardAdvertiserRouteChildren = {
+  DashboardAdvertiserNewCampaignRoute: DashboardAdvertiserNewCampaignRoute,
+}
+
+const DashboardAdvertiserRouteWithChildren =
+  DashboardAdvertiserRoute._addFileChildren(DashboardAdvertiserRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -202,7 +233,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   PricingRoute: PricingRoute,
   DashboardAdminRoute: DashboardAdminRoute,
-  DashboardAdvertiserRoute: DashboardAdvertiserRoute,
+  DashboardAdvertiserRoute: DashboardAdvertiserRouteWithChildren,
   DashboardOwnerRoute: DashboardOwnerRoute,
 }
 export const routeTree = rootRouteImport

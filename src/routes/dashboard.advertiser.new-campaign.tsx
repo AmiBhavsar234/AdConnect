@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -37,6 +37,7 @@ const cityOptions = [
 ];
 
 function NewCampaignPage() {
+  const navigate = useNavigate();
   const [objective, setObjective] = useState("");
   const [city, setCity] = useState("");
   const [locality, setLocality] = useState("");
@@ -73,6 +74,7 @@ function NewCampaignPage() {
     toast.success("Campaign requirement submitted!", {
       description: "You'll see matching inventory shortly.",
     });
+    navigate({ to: "/dashboard/advertiser" });
   };
 
   return (

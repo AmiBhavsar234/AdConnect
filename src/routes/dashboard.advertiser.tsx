@@ -25,6 +25,20 @@ function statusToVariant(s: string) {
 }
 
 function AdvertiserDashboard() {
+  // Check if we're on a child route — if so, render Outlet instead of dashboard content
+  const isChildRoute = (() => {
+    try {
+      useMatch({ from: "/dashboard/advertiser/new-campaign" });
+      return true;
+    } catch {
+      return false;
+    }
+  })();
+
+  if (isChildRoute) {
+    return <Outlet />;
+  }
+
   return (
     <div className="min-h-screen bg-background">
       {/* Top bar */}

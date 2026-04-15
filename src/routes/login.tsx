@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { MapPin } from "lucide-react";
@@ -14,7 +14,7 @@ export const Route = createFileRoute("/login")({
   component: LoginPage,
 });
 
-type Role = "advertiser" | "owner" | "admin";
+type Role = "advertiser" | "owner";
 
 function LoginPage() {
   const [isSignup, setIsSignup] = useState(false);
@@ -24,8 +24,7 @@ function LoginPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (role === "advertiser") navigate({ to: "/dashboard/advertiser" });
-    else if (role === "owner") navigate({ to: "/dashboard/owner" });
-    else navigate({ to: "/dashboard/admin" });
+    else navigate({ to: "/dashboard/owner" });
   };
 
   return (
@@ -75,11 +74,10 @@ function LoginPage() {
           </p>
 
           {/* Role selector */}
-          <div className="mt-6 grid grid-cols-3 gap-2 bg-muted rounded-xl p-1">
+          <div className="mt-6 grid grid-cols-2 gap-2 bg-muted rounded-xl p-1">
             {([
               { key: "advertiser" as Role, label: "Advertiser" },
               { key: "owner" as Role, label: "Space Owner" },
-              { key: "admin" as Role, label: "Admin" },
             ]).map((r) => (
               <button
                 key={r.key}
@@ -120,10 +118,6 @@ function LoginPage() {
             >
               {isSignup ? "Log in" : "Sign up"}
             </button>
-          </p>
-
-          <p className="mt-8 text-center text-xs text-muted-foreground">
-            <Link to="/" className="hover:text-foreground">← Back to home</Link>
           </p>
         </div>
       </div>

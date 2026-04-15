@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useMatch } from "@tanstack/react-router";
 import { StatCard } from "@/components/StatCard";
 import { StatusBadge } from "@/components/StatusBadge";
 import { Button } from "@/components/ui/button";
@@ -25,6 +25,12 @@ function statusToVariant(s: string) {
 }
 
 function OwnerDashboard() {
+  const isChildRoute = useMatch({ from: "/dashboard/owner/add-asset", shouldThrow: false });
+
+  if (isChildRoute) {
+    return <Outlet />;
+  }
+
   return (
     <div className="min-h-screen bg-background">
       <header className="bg-card border-b border-border sticky top-0 z-40">
@@ -50,8 +56,10 @@ function OwnerDashboard() {
             <h1 className="text-2xl font-bold font-[var(--font-heading)] text-foreground">My Assets</h1>
             <p className="text-muted-foreground mt-1">Manage your advertising spaces and track earnings.</p>
           </div>
-          <Button size="lg">
-            <Plus className="w-4 h-4 mr-1" /> Add Asset
+          <Button size="lg" asChild>
+            <Link to="/dashboard/owner/add-asset">
+              <Plus className="w-4 h-4 mr-1" /> Add Asset
+            </Link>
           </Button>
         </div>
 

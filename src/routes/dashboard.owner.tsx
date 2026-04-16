@@ -41,13 +41,13 @@ function OwnerDashboard() {
 
   const isChildRoute = matchAddAsset || matchBookings || matchPoe || matchPayouts || matchRatings;
 
-  const navItems = [
+  const navItems: Array<{ to: string; label: string; icon: typeof Building2; exact?: boolean }> = [
     { to: "/dashboard/owner", label: "Assets", icon: Building2, exact: true },
     { to: "/dashboard/owner/bookings", label: "Bookings", icon: ClipboardList },
     { to: "/dashboard/owner/poe", label: "PoE", icon: Camera },
     { to: "/dashboard/owner/payouts", label: "Payouts", icon: Wallet },
     { to: "/dashboard/owner/ratings", label: "Ratings", icon: Star },
-  ] as const;
+  ];
 
   return (
     <div className="min-h-screen bg-background">

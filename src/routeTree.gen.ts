@@ -17,6 +17,10 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardOwnerRouteImport } from './routes/dashboard.owner'
 import { Route as DashboardAdvertiserRouteImport } from './routes/dashboard.advertiser'
 import { Route as DashboardAdminRouteImport } from './routes/dashboard.admin'
+import { Route as DashboardOwnerRatingsRouteImport } from './routes/dashboard.owner.ratings'
+import { Route as DashboardOwnerPoeRouteImport } from './routes/dashboard.owner.poe'
+import { Route as DashboardOwnerPayoutsRouteImport } from './routes/dashboard.owner.payouts'
+import { Route as DashboardOwnerBookingsRouteImport } from './routes/dashboard.owner.bookings'
 import { Route as DashboardOwnerAddAssetRouteImport } from './routes/dashboard.owner.add-asset'
 import { Route as DashboardAdvertiserNewCampaignRouteImport } from './routes/dashboard.advertiser.new-campaign'
 
@@ -60,6 +64,26 @@ const DashboardAdminRoute = DashboardAdminRouteImport.update({
   path: '/dashboard/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardOwnerRatingsRoute = DashboardOwnerRatingsRouteImport.update({
+  id: '/ratings',
+  path: '/ratings',
+  getParentRoute: () => DashboardOwnerRoute,
+} as any)
+const DashboardOwnerPoeRoute = DashboardOwnerPoeRouteImport.update({
+  id: '/poe',
+  path: '/poe',
+  getParentRoute: () => DashboardOwnerRoute,
+} as any)
+const DashboardOwnerPayoutsRoute = DashboardOwnerPayoutsRouteImport.update({
+  id: '/payouts',
+  path: '/payouts',
+  getParentRoute: () => DashboardOwnerRoute,
+} as any)
+const DashboardOwnerBookingsRoute = DashboardOwnerBookingsRouteImport.update({
+  id: '/bookings',
+  path: '/bookings',
+  getParentRoute: () => DashboardOwnerRoute,
+} as any)
 const DashboardOwnerAddAssetRoute = DashboardOwnerAddAssetRouteImport.update({
   id: '/add-asset',
   path: '/add-asset',
@@ -83,6 +107,10 @@ export interface FileRoutesByFullPath {
   '/dashboard/owner': typeof DashboardOwnerRouteWithChildren
   '/dashboard/advertiser/new-campaign': typeof DashboardAdvertiserNewCampaignRoute
   '/dashboard/owner/add-asset': typeof DashboardOwnerAddAssetRoute
+  '/dashboard/owner/bookings': typeof DashboardOwnerBookingsRoute
+  '/dashboard/owner/payouts': typeof DashboardOwnerPayoutsRoute
+  '/dashboard/owner/poe': typeof DashboardOwnerPoeRoute
+  '/dashboard/owner/ratings': typeof DashboardOwnerRatingsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -95,6 +123,10 @@ export interface FileRoutesByTo {
   '/dashboard/owner': typeof DashboardOwnerRouteWithChildren
   '/dashboard/advertiser/new-campaign': typeof DashboardAdvertiserNewCampaignRoute
   '/dashboard/owner/add-asset': typeof DashboardOwnerAddAssetRoute
+  '/dashboard/owner/bookings': typeof DashboardOwnerBookingsRoute
+  '/dashboard/owner/payouts': typeof DashboardOwnerPayoutsRoute
+  '/dashboard/owner/poe': typeof DashboardOwnerPoeRoute
+  '/dashboard/owner/ratings': typeof DashboardOwnerRatingsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -108,6 +140,10 @@ export interface FileRoutesById {
   '/dashboard/owner': typeof DashboardOwnerRouteWithChildren
   '/dashboard/advertiser/new-campaign': typeof DashboardAdvertiserNewCampaignRoute
   '/dashboard/owner/add-asset': typeof DashboardOwnerAddAssetRoute
+  '/dashboard/owner/bookings': typeof DashboardOwnerBookingsRoute
+  '/dashboard/owner/payouts': typeof DashboardOwnerPayoutsRoute
+  '/dashboard/owner/poe': typeof DashboardOwnerPoeRoute
+  '/dashboard/owner/ratings': typeof DashboardOwnerRatingsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -122,6 +158,10 @@ export interface FileRouteTypes {
     | '/dashboard/owner'
     | '/dashboard/advertiser/new-campaign'
     | '/dashboard/owner/add-asset'
+    | '/dashboard/owner/bookings'
+    | '/dashboard/owner/payouts'
+    | '/dashboard/owner/poe'
+    | '/dashboard/owner/ratings'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -134,6 +174,10 @@ export interface FileRouteTypes {
     | '/dashboard/owner'
     | '/dashboard/advertiser/new-campaign'
     | '/dashboard/owner/add-asset'
+    | '/dashboard/owner/bookings'
+    | '/dashboard/owner/payouts'
+    | '/dashboard/owner/poe'
+    | '/dashboard/owner/ratings'
   id:
     | '__root__'
     | '/'
@@ -146,6 +190,10 @@ export interface FileRouteTypes {
     | '/dashboard/owner'
     | '/dashboard/advertiser/new-campaign'
     | '/dashboard/owner/add-asset'
+    | '/dashboard/owner/bookings'
+    | '/dashboard/owner/payouts'
+    | '/dashboard/owner/poe'
+    | '/dashboard/owner/ratings'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -217,6 +265,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardAdminRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard/owner/ratings': {
+      id: '/dashboard/owner/ratings'
+      path: '/ratings'
+      fullPath: '/dashboard/owner/ratings'
+      preLoaderRoute: typeof DashboardOwnerRatingsRouteImport
+      parentRoute: typeof DashboardOwnerRoute
+    }
+    '/dashboard/owner/poe': {
+      id: '/dashboard/owner/poe'
+      path: '/poe'
+      fullPath: '/dashboard/owner/poe'
+      preLoaderRoute: typeof DashboardOwnerPoeRouteImport
+      parentRoute: typeof DashboardOwnerRoute
+    }
+    '/dashboard/owner/payouts': {
+      id: '/dashboard/owner/payouts'
+      path: '/payouts'
+      fullPath: '/dashboard/owner/payouts'
+      preLoaderRoute: typeof DashboardOwnerPayoutsRouteImport
+      parentRoute: typeof DashboardOwnerRoute
+    }
+    '/dashboard/owner/bookings': {
+      id: '/dashboard/owner/bookings'
+      path: '/bookings'
+      fullPath: '/dashboard/owner/bookings'
+      preLoaderRoute: typeof DashboardOwnerBookingsRouteImport
+      parentRoute: typeof DashboardOwnerRoute
+    }
     '/dashboard/owner/add-asset': {
       id: '/dashboard/owner/add-asset'
       path: '/add-asset'
@@ -247,10 +323,18 @@ const DashboardAdvertiserRouteWithChildren =
 
 interface DashboardOwnerRouteChildren {
   DashboardOwnerAddAssetRoute: typeof DashboardOwnerAddAssetRoute
+  DashboardOwnerBookingsRoute: typeof DashboardOwnerBookingsRoute
+  DashboardOwnerPayoutsRoute: typeof DashboardOwnerPayoutsRoute
+  DashboardOwnerPoeRoute: typeof DashboardOwnerPoeRoute
+  DashboardOwnerRatingsRoute: typeof DashboardOwnerRatingsRoute
 }
 
 const DashboardOwnerRouteChildren: DashboardOwnerRouteChildren = {
   DashboardOwnerAddAssetRoute: DashboardOwnerAddAssetRoute,
+  DashboardOwnerBookingsRoute: DashboardOwnerBookingsRoute,
+  DashboardOwnerPayoutsRoute: DashboardOwnerPayoutsRoute,
+  DashboardOwnerPoeRoute: DashboardOwnerPoeRoute,
+  DashboardOwnerRatingsRoute: DashboardOwnerRatingsRoute,
 }
 
 const DashboardOwnerRouteWithChildren = DashboardOwnerRoute._addFileChildren(

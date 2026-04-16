@@ -55,22 +55,6 @@ function NewCampaignPage() {
   };
 
   const handleSubmit = () => {
-    if (!objective.trim()) {
-      toast.error("Please enter a campaign objective.");
-      return;
-    }
-    if (!city) {
-      toast.error("Please select a city.");
-      return;
-    }
-    if (!startDate || !endDate) {
-      toast.error("Please select campaign duration.");
-      return;
-    }
-    if (selectedFormats.length === 0) {
-      toast.error("Please select at least one format.");
-      return;
-    }
     toast.success("Campaign requirement submitted!", {
       description: "You'll see matching inventory shortly.",
     });

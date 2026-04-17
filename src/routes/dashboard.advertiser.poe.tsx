@@ -62,7 +62,7 @@ function PoeReviewPage() {
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="mb-8">
         <h1 className="text-2xl font-bold font-[var(--font-heading)] text-foreground">Proof of Execution Review</h1>
-        <p className="text-muted-foreground mt-1">Review proofs uploaded by space owners. Unreviewed PoEs auto-approve in 24 hours.</p>
+        <p className="text-muted-foreground mt-1">Review proofs uploaded by space owners.</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-6 mb-8">

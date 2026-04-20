@@ -2,7 +2,7 @@ import { createFileRoute, Link, Outlet, useMatch } from "@tanstack/react-router"
 import { StatCard } from "@/components/StatCard";
 import { StatusBadge } from "@/components/StatusBadge";
 import { Button } from "@/components/ui/button";
-import { MapPin, BarChart3, Clock, CheckCircle, Plus, Eye, ArrowRight, LogOut, LayoutDashboard, Activity, Camera, Star } from "lucide-react";
+import { MapPin, BarChart3, Clock, CheckCircle, Plus, Eye, ArrowRight, LogOut, LayoutDashboard, Activity, Camera, Star, CreditCard } from "lucide-react";
 
 export const Route = createFileRoute("/dashboard/advertiser")({
   head: () => ({

@@ -25,6 +25,7 @@ import { Route as DashboardOwnerAddAssetRouteImport } from './routes/dashboard.o
 import { Route as DashboardAdvertiserTrackingRouteImport } from './routes/dashboard.advertiser.tracking'
 import { Route as DashboardAdvertiserRatingsRouteImport } from './routes/dashboard.advertiser.ratings'
 import { Route as DashboardAdvertiserPoeRouteImport } from './routes/dashboard.advertiser.poe'
+import { Route as DashboardAdvertiserPaymentsRouteImport } from './routes/dashboard.advertiser.payments'
 import { Route as DashboardAdvertiserNewCampaignRouteImport } from './routes/dashboard.advertiser.new-campaign'
 
 const PricingRoute = PricingRouteImport.update({
@@ -109,6 +110,12 @@ const DashboardAdvertiserPoeRoute = DashboardAdvertiserPoeRouteImport.update({
   path: '/poe',
   getParentRoute: () => DashboardAdvertiserRoute,
 } as any)
+const DashboardAdvertiserPaymentsRoute =
+  DashboardAdvertiserPaymentsRouteImport.update({
+    id: '/payments',
+    path: '/payments',
+    getParentRoute: () => DashboardAdvertiserRoute,
+  } as any)
 const DashboardAdvertiserNewCampaignRoute =
   DashboardAdvertiserNewCampaignRouteImport.update({
     id: '/new-campaign',
@@ -126,6 +133,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/advertiser': typeof DashboardAdvertiserRouteWithChildren
   '/dashboard/owner': typeof DashboardOwnerRouteWithChildren
   '/dashboard/advertiser/new-campaign': typeof DashboardAdvertiserNewCampaignRoute
+  '/dashboard/advertiser/payments': typeof DashboardAdvertiserPaymentsRoute
   '/dashboard/advertiser/poe': typeof DashboardAdvertiserPoeRoute
   '/dashboard/advertiser/ratings': typeof DashboardAdvertiserRatingsRoute
   '/dashboard/advertiser/tracking': typeof DashboardAdvertiserTrackingRoute
@@ -145,6 +153,7 @@ export interface FileRoutesByTo {
   '/dashboard/advertiser': typeof DashboardAdvertiserRouteWithChildren
   '/dashboard/owner': typeof DashboardOwnerRouteWithChildren
   '/dashboard/advertiser/new-campaign': typeof DashboardAdvertiserNewCampaignRoute
+  '/dashboard/advertiser/payments': typeof DashboardAdvertiserPaymentsRoute
   '/dashboard/advertiser/poe': typeof DashboardAdvertiserPoeRoute
   '/dashboard/advertiser/ratings': typeof DashboardAdvertiserRatingsRoute
   '/dashboard/advertiser/tracking': typeof DashboardAdvertiserTrackingRoute
@@ -165,6 +174,7 @@ export interface FileRoutesById {
   '/dashboard/advertiser': typeof DashboardAdvertiserRouteWithChildren
   '/dashboard/owner': typeof DashboardOwnerRouteWithChildren
   '/dashboard/advertiser/new-campaign': typeof DashboardAdvertiserNewCampaignRoute
+  '/dashboard/advertiser/payments': typeof DashboardAdvertiserPaymentsRoute
   '/dashboard/advertiser/poe': typeof DashboardAdvertiserPoeRoute
   '/dashboard/advertiser/ratings': typeof DashboardAdvertiserRatingsRoute
   '/dashboard/advertiser/tracking': typeof DashboardAdvertiserTrackingRoute
@@ -186,6 +196,7 @@ export interface FileRouteTypes {
     | '/dashboard/advertiser'
     | '/dashboard/owner'
     | '/dashboard/advertiser/new-campaign'
+    | '/dashboard/advertiser/payments'
     | '/dashboard/advertiser/poe'
     | '/dashboard/advertiser/ratings'
     | '/dashboard/advertiser/tracking'
@@ -205,6 +216,7 @@ export interface FileRouteTypes {
     | '/dashboard/advertiser'
     | '/dashboard/owner'
     | '/dashboard/advertiser/new-campaign'
+    | '/dashboard/advertiser/payments'
     | '/dashboard/advertiser/poe'
     | '/dashboard/advertiser/ratings'
     | '/dashboard/advertiser/tracking'
@@ -224,6 +236,7 @@ export interface FileRouteTypes {
     | '/dashboard/advertiser'
     | '/dashboard/owner'
     | '/dashboard/advertiser/new-campaign'
+    | '/dashboard/advertiser/payments'
     | '/dashboard/advertiser/poe'
     | '/dashboard/advertiser/ratings'
     | '/dashboard/advertiser/tracking'
@@ -359,6 +372,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardAdvertiserPoeRouteImport
       parentRoute: typeof DashboardAdvertiserRoute
     }
+    '/dashboard/advertiser/payments': {
+      id: '/dashboard/advertiser/payments'
+      path: '/payments'
+      fullPath: '/dashboard/advertiser/payments'
+      preLoaderRoute: typeof DashboardAdvertiserPaymentsRouteImport
+      parentRoute: typeof DashboardAdvertiserRoute
+    }
     '/dashboard/advertiser/new-campaign': {
       id: '/dashboard/advertiser/new-campaign'
       path: '/new-campaign'
@@ -371,6 +391,7 @@ declare module '@tanstack/react-router' {
 
 interface DashboardAdvertiserRouteChildren {
   DashboardAdvertiserNewCampaignRoute: typeof DashboardAdvertiserNewCampaignRoute
+  DashboardAdvertiserPaymentsRoute: typeof DashboardAdvertiserPaymentsRoute
   DashboardAdvertiserPoeRoute: typeof DashboardAdvertiserPoeRoute
   DashboardAdvertiserRatingsRoute: typeof DashboardAdvertiserRatingsRoute
   DashboardAdvertiserTrackingRoute: typeof DashboardAdvertiserTrackingRoute
@@ -378,6 +399,7 @@ interface DashboardAdvertiserRouteChildren {
 
 const DashboardAdvertiserRouteChildren: DashboardAdvertiserRouteChildren = {
   DashboardAdvertiserNewCampaignRoute: DashboardAdvertiserNewCampaignRoute,
+  DashboardAdvertiserPaymentsRoute: DashboardAdvertiserPaymentsRoute,
   DashboardAdvertiserPoeRoute: DashboardAdvertiserPoeRoute,
   DashboardAdvertiserRatingsRoute: DashboardAdvertiserRatingsRoute,
   DashboardAdvertiserTrackingRoute: DashboardAdvertiserTrackingRoute,

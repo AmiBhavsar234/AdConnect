@@ -16,7 +16,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardOwnerRouteImport } from './routes/dashboard.owner'
 import { Route as DashboardAdvertiserRouteImport } from './routes/dashboard.advertiser'
-import { Route as DashboardAdminRouteImport } from './routes/dashboard.admin'
+import { Route as DashboardAdminIndexRouteImport } from './routes/dashboard.admin.index'
 import { Route as DashboardOwnerRatingsRouteImport } from './routes/dashboard.owner.ratings'
 import { Route as DashboardOwnerPoeRouteImport } from './routes/dashboard.owner.poe'
 import { Route as DashboardOwnerPayoutsRouteImport } from './routes/dashboard.owner.payouts'
@@ -64,9 +64,9 @@ const DashboardAdvertiserRoute = DashboardAdvertiserRouteImport.update({
   path: '/dashboard/advertiser',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DashboardAdminRoute = DashboardAdminRouteImport.update({
-  id: '/dashboard/admin',
-  path: '/dashboard/admin',
+const DashboardAdminIndexRoute = DashboardAdminIndexRouteImport.update({
+  id: '/dashboard/admin/',
+  path: '/dashboard/admin/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardOwnerRatingsRoute = DashboardOwnerRatingsRouteImport.update({
@@ -135,7 +135,6 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
-  '/dashboard/admin': typeof DashboardAdminRouteWithChildren
   '/dashboard/advertiser': typeof DashboardAdvertiserRouteWithChildren
   '/dashboard/owner': typeof DashboardOwnerRouteWithChildren
   '/dashboard/admin/escrow': typeof DashboardAdminEscrowRoute
@@ -149,6 +148,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/owner/payouts': typeof DashboardOwnerPayoutsRoute
   '/dashboard/owner/poe': typeof DashboardOwnerPoeRoute
   '/dashboard/owner/ratings': typeof DashboardOwnerRatingsRoute
+  '/dashboard/admin/': typeof DashboardAdminIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -156,7 +156,6 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
-  '/dashboard/admin': typeof DashboardAdminRouteWithChildren
   '/dashboard/advertiser': typeof DashboardAdvertiserRouteWithChildren
   '/dashboard/owner': typeof DashboardOwnerRouteWithChildren
   '/dashboard/admin/escrow': typeof DashboardAdminEscrowRoute
@@ -170,6 +169,7 @@ export interface FileRoutesByTo {
   '/dashboard/owner/payouts': typeof DashboardOwnerPayoutsRoute
   '/dashboard/owner/poe': typeof DashboardOwnerPoeRoute
   '/dashboard/owner/ratings': typeof DashboardOwnerRatingsRoute
+  '/dashboard/admin': typeof DashboardAdminIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -178,7 +178,6 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
-  '/dashboard/admin': typeof DashboardAdminRouteWithChildren
   '/dashboard/advertiser': typeof DashboardAdvertiserRouteWithChildren
   '/dashboard/owner': typeof DashboardOwnerRouteWithChildren
   '/dashboard/admin/escrow': typeof DashboardAdminEscrowRoute
@@ -192,6 +191,7 @@ export interface FileRoutesById {
   '/dashboard/owner/payouts': typeof DashboardOwnerPayoutsRoute
   '/dashboard/owner/poe': typeof DashboardOwnerPoeRoute
   '/dashboard/owner/ratings': typeof DashboardOwnerRatingsRoute
+  '/dashboard/admin/': typeof DashboardAdminIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -201,7 +201,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/login'
     | '/pricing'
-    | '/dashboard/admin'
     | '/dashboard/advertiser'
     | '/dashboard/owner'
     | '/dashboard/admin/escrow'
@@ -215,6 +214,7 @@ export interface FileRouteTypes {
     | '/dashboard/owner/payouts'
     | '/dashboard/owner/poe'
     | '/dashboard/owner/ratings'
+    | '/dashboard/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -222,7 +222,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/login'
     | '/pricing'
-    | '/dashboard/admin'
     | '/dashboard/advertiser'
     | '/dashboard/owner'
     | '/dashboard/admin/escrow'
@@ -236,6 +235,7 @@ export interface FileRouteTypes {
     | '/dashboard/owner/payouts'
     | '/dashboard/owner/poe'
     | '/dashboard/owner/ratings'
+    | '/dashboard/admin'
   id:
     | '__root__'
     | '/'
@@ -243,7 +243,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/login'
     | '/pricing'
-    | '/dashboard/admin'
     | '/dashboard/advertiser'
     | '/dashboard/owner'
     | '/dashboard/admin/escrow'
@@ -257,6 +256,7 @@ export interface FileRouteTypes {
     | '/dashboard/owner/payouts'
     | '/dashboard/owner/poe'
     | '/dashboard/owner/ratings'
+    | '/dashboard/admin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -265,9 +265,9 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   LoginRoute: typeof LoginRoute
   PricingRoute: typeof PricingRoute
-  DashboardAdminRoute: typeof DashboardAdminRouteWithChildren
   DashboardAdvertiserRoute: typeof DashboardAdvertiserRouteWithChildren
   DashboardOwnerRoute: typeof DashboardOwnerRouteWithChildren
+  DashboardAdminIndexRoute: typeof DashboardAdminIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -321,11 +321,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardAdvertiserRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/dashboard/admin': {
-      id: '/dashboard/admin'
+    '/dashboard/admin/': {
+      id: '/dashboard/admin/'
       path: '/dashboard/admin'
-      fullPath: '/dashboard/admin'
-      preLoaderRoute: typeof DashboardAdminRouteImport
+      fullPath: '/dashboard/admin/'
+      preLoaderRoute: typeof DashboardAdminIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard/owner/ratings': {
@@ -408,18 +408,6 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface DashboardAdminRouteChildren {
-  DashboardAdminEscrowRoute: typeof DashboardAdminEscrowRoute
-}
-
-const DashboardAdminRouteChildren: DashboardAdminRouteChildren = {
-  DashboardAdminEscrowRoute: DashboardAdminEscrowRoute,
-}
-
-const DashboardAdminRouteWithChildren = DashboardAdminRoute._addFileChildren(
-  DashboardAdminRouteChildren,
-)
-
 interface DashboardAdvertiserRouteChildren {
   DashboardAdvertiserNewCampaignRoute: typeof DashboardAdvertiserNewCampaignRoute
   DashboardAdvertiserPaymentsRoute: typeof DashboardAdvertiserPaymentsRoute
@@ -465,9 +453,9 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   LoginRoute: LoginRoute,
   PricingRoute: PricingRoute,
-  DashboardAdminRoute: DashboardAdminRouteWithChildren,
   DashboardAdvertiserRoute: DashboardAdvertiserRouteWithChildren,
   DashboardOwnerRoute: DashboardOwnerRouteWithChildren,
+  DashboardAdminIndexRoute: DashboardAdminIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

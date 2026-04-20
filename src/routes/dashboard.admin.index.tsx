@@ -4,7 +4,7 @@ import { StatusBadge } from "@/components/StatusBadge";
 import { Button } from "@/components/ui/button";
 import { MapPin, Users, Building2, IndianRupee, ShoppingCart, Eye, LogOut, Lock, ArrowRight } from "lucide-react";
 
-export const Route = createFileRoute("/dashboard/admin")({
+export const Route = createFileRoute("/dashboard/admin/")({
   head: () => ({
     meta: [{ title: "Admin Dashboard — PinMyAds" }],
   }),

@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { StatCard } from "@/components/StatCard";
 import { StatusBadge } from "@/components/StatusBadge";
 import { Button } from "@/components/ui/button";
-import { MapPin, Users, Building2, IndianRupee, ShoppingCart, Eye, LogOut } from "lucide-react";
+import { MapPin, Users, Building2, IndianRupee, ShoppingCart, Eye, LogOut, Lock, ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/dashboard/admin")({
   head: () => ({
@@ -38,11 +38,18 @@ function AdminDashboard() {
             <span className="text-lg font-bold font-[var(--font-heading)] text-foreground">PinMyAds</span>
             <StatusBadge status="error" className="ml-2">Admin</StatusBadge>
           </div>
-          <Button variant="ghost" size="sm" asChild>
-            <Link to="/">
-              <LogOut className="w-4 h-4 mr-1" /> Logout
-            </Link>
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" size="sm" asChild>
+              <Link to="/dashboard/admin/escrow">
+                <Lock className="w-4 h-4 mr-1" /> Escrow
+              </Link>
+            </Button>
+            <Button variant="ghost" size="sm" asChild>
+              <Link to="/">
+                <LogOut className="w-4 h-4 mr-1" /> Logout
+              </Link>
+            </Button>
+          </div>
         </div>
       </header>
 
@@ -57,6 +64,22 @@ function AdminDashboard() {
           <StatCard title="Total Listings" value="10,280" icon={Building2} trend={{ value: "340 new", positive: true }} />
           <StatCard title="Active Bookings" value="856" icon={ShoppingCart} />
           <StatCard title="Platform Revenue" value="₹1.2Cr" icon={IndianRupee} trend={{ value: "22% growth", positive: true }} />
+        </div>
+
+        {/* Escrow shortcut */}
+        <div className="bg-card rounded-2xl border border-border p-6 mb-10 flex items-center gap-4 flex-wrap">
+          <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+            <Lock className="w-6 h-6 text-primary" />
+          </div>
+          <div className="flex-1 min-w-[200px]">
+            <h3 className="font-semibold text-foreground">Escrow Management</h3>
+            <p className="text-sm text-muted-foreground">Monitor balance, release partner payouts, reconcile platform fees.</p>
+          </div>
+          <Button asChild>
+            <Link to="/dashboard/admin/escrow">
+              Open Escrow <ArrowRight className="w-4 h-4 ml-1" />
+            </Link>
+          </Button>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

@@ -2,7 +2,7 @@ import { createFileRoute, Link, Outlet, useMatch } from "@tanstack/react-router"
 import { StatCard } from "@/components/StatCard";
 import { StatusBadge } from "@/components/StatusBadge";
 import { Button } from "@/components/ui/button";
-import { MapPin, BarChart3, Clock, CheckCircle, Plus, Eye, ArrowRight, LogOut, LayoutDashboard, Activity, Camera, Star } from "lucide-react";
+import { MapPin, BarChart3, Clock, CheckCircle, Plus, Eye, ArrowRight, LogOut, LayoutDashboard, Activity, Camera, Star, CreditCard } from "lucide-react";
 
 export const Route = createFileRoute("/dashboard/advertiser")({
   head: () => ({
@@ -29,12 +29,14 @@ function AdvertiserDashboard() {
   const matchTracking = useMatch({ from: "/dashboard/advertiser/tracking", shouldThrow: false });
   const matchPoe = useMatch({ from: "/dashboard/advertiser/poe", shouldThrow: false });
   const matchRatings = useMatch({ from: "/dashboard/advertiser/ratings", shouldThrow: false });
+  const matchPayments = useMatch({ from: "/dashboard/advertiser/payments", shouldThrow: false });
 
-  const isChildRoute = matchNewCampaign || matchTracking || matchPoe || matchRatings;
+  const isChildRoute = matchNewCampaign || matchTracking || matchPoe || matchRatings || matchPayments;
 
   const navItems: Array<{ to: string; label: string; icon: typeof LayoutDashboard; exact?: boolean; activeMatch?: unknown }> = [
     { to: "/dashboard/advertiser", label: "Overview", icon: LayoutDashboard, exact: true },
     { to: "/dashboard/advertiser/tracking", label: "Tracking", icon: Activity, activeMatch: matchTracking },
+    { to: "/dashboard/advertiser/payments", label: "Payments", icon: CreditCard, activeMatch: matchPayments },
     { to: "/dashboard/advertiser/poe", label: "PoE Review", icon: Camera, activeMatch: matchPoe },
     { to: "/dashboard/advertiser/ratings", label: "Ratings", icon: Star, activeMatch: matchRatings },
   ];

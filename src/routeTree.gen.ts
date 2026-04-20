@@ -27,6 +27,7 @@ import { Route as DashboardAdvertiserRatingsRouteImport } from './routes/dashboa
 import { Route as DashboardAdvertiserPoeRouteImport } from './routes/dashboard.advertiser.poe'
 import { Route as DashboardAdvertiserPaymentsRouteImport } from './routes/dashboard.advertiser.payments'
 import { Route as DashboardAdvertiserNewCampaignRouteImport } from './routes/dashboard.advertiser.new-campaign'
+import { Route as DashboardAdminEscrowRouteImport } from './routes/dashboard.admin.escrow'
 
 const PricingRoute = PricingRouteImport.update({
   id: '/pricing',
@@ -122,6 +123,11 @@ const DashboardAdvertiserNewCampaignRoute =
     path: '/new-campaign',
     getParentRoute: () => DashboardAdvertiserRoute,
   } as any)
+const DashboardAdminEscrowRoute = DashboardAdminEscrowRouteImport.update({
+  id: '/escrow',
+  path: '/escrow',
+  getParentRoute: () => DashboardAdminRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -129,9 +135,10 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
-  '/dashboard/admin': typeof DashboardAdminRoute
+  '/dashboard/admin': typeof DashboardAdminRouteWithChildren
   '/dashboard/advertiser': typeof DashboardAdvertiserRouteWithChildren
   '/dashboard/owner': typeof DashboardOwnerRouteWithChildren
+  '/dashboard/admin/escrow': typeof DashboardAdminEscrowRoute
   '/dashboard/advertiser/new-campaign': typeof DashboardAdvertiserNewCampaignRoute
   '/dashboard/advertiser/payments': typeof DashboardAdvertiserPaymentsRoute
   '/dashboard/advertiser/poe': typeof DashboardAdvertiserPoeRoute
@@ -149,9 +156,10 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
-  '/dashboard/admin': typeof DashboardAdminRoute
+  '/dashboard/admin': typeof DashboardAdminRouteWithChildren
   '/dashboard/advertiser': typeof DashboardAdvertiserRouteWithChildren
   '/dashboard/owner': typeof DashboardOwnerRouteWithChildren
+  '/dashboard/admin/escrow': typeof DashboardAdminEscrowRoute
   '/dashboard/advertiser/new-campaign': typeof DashboardAdvertiserNewCampaignRoute
   '/dashboard/advertiser/payments': typeof DashboardAdvertiserPaymentsRoute
   '/dashboard/advertiser/poe': typeof DashboardAdvertiserPoeRoute
@@ -170,9 +178,10 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
-  '/dashboard/admin': typeof DashboardAdminRoute
+  '/dashboard/admin': typeof DashboardAdminRouteWithChildren
   '/dashboard/advertiser': typeof DashboardAdvertiserRouteWithChildren
   '/dashboard/owner': typeof DashboardOwnerRouteWithChildren
+  '/dashboard/admin/escrow': typeof DashboardAdminEscrowRoute
   '/dashboard/advertiser/new-campaign': typeof DashboardAdvertiserNewCampaignRoute
   '/dashboard/advertiser/payments': typeof DashboardAdvertiserPaymentsRoute
   '/dashboard/advertiser/poe': typeof DashboardAdvertiserPoeRoute
@@ -195,6 +204,7 @@ export interface FileRouteTypes {
     | '/dashboard/admin'
     | '/dashboard/advertiser'
     | '/dashboard/owner'
+    | '/dashboard/admin/escrow'
     | '/dashboard/advertiser/new-campaign'
     | '/dashboard/advertiser/payments'
     | '/dashboard/advertiser/poe'
@@ -215,6 +225,7 @@ export interface FileRouteTypes {
     | '/dashboard/admin'
     | '/dashboard/advertiser'
     | '/dashboard/owner'
+    | '/dashboard/admin/escrow'
     | '/dashboard/advertiser/new-campaign'
     | '/dashboard/advertiser/payments'
     | '/dashboard/advertiser/poe'
@@ -235,6 +246,7 @@ export interface FileRouteTypes {
     | '/dashboard/admin'
     | '/dashboard/advertiser'
     | '/dashboard/owner'
+    | '/dashboard/admin/escrow'
     | '/dashboard/advertiser/new-campaign'
     | '/dashboard/advertiser/payments'
     | '/dashboard/advertiser/poe'
@@ -253,7 +265,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   LoginRoute: typeof LoginRoute
   PricingRoute: typeof PricingRoute
-  DashboardAdminRoute: typeof DashboardAdminRoute
+  DashboardAdminRoute: typeof DashboardAdminRouteWithChildren
   DashboardAdvertiserRoute: typeof DashboardAdvertiserRouteWithChildren
   DashboardOwnerRoute: typeof DashboardOwnerRouteWithChildren
 }
@@ -386,8 +398,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardAdvertiserNewCampaignRouteImport
       parentRoute: typeof DashboardAdvertiserRoute
     }
+    '/dashboard/admin/escrow': {
+      id: '/dashboard/admin/escrow'
+      path: '/escrow'
+      fullPath: '/dashboard/admin/escrow'
+      preLoaderRoute: typeof DashboardAdminEscrowRouteImport
+      parentRoute: typeof DashboardAdminRoute
+    }
   }
 }
+
+interface DashboardAdminRouteChildren {
+  DashboardAdminEscrowRoute: typeof DashboardAdminEscrowRoute
+}
+
+const DashboardAdminRouteChildren: DashboardAdminRouteChildren = {
+  DashboardAdminEscrowRoute: DashboardAdminEscrowRoute,
+}
+
+const DashboardAdminRouteWithChildren = DashboardAdminRoute._addFileChildren(
+  DashboardAdminRouteChildren,
+)
 
 interface DashboardAdvertiserRouteChildren {
   DashboardAdvertiserNewCampaignRoute: typeof DashboardAdvertiserNewCampaignRoute
@@ -434,7 +465,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   LoginRoute: LoginRoute,
   PricingRoute: PricingRoute,
-  DashboardAdminRoute: DashboardAdminRoute,
+  DashboardAdminRoute: DashboardAdminRouteWithChildren,
   DashboardAdvertiserRoute: DashboardAdvertiserRouteWithChildren,
   DashboardOwnerRoute: DashboardOwnerRouteWithChildren,
 }
